@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: payuz-telegram-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: COMMISSION_PERCENT
+        value: "1"
+      - key: DB_PATH
+        value: "/var/data/payuz.db"
+    disk:
+      name: payuz-data
+      mountPath: /var/data
+      sizeGB: 1
